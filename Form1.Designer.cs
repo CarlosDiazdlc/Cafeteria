@@ -92,6 +92,7 @@
             cmbProducto.Name = "cmbProducto";
             cmbProducto.Size = new Size(121, 23);
             cmbProducto.TabIndex = 1;
+            cmbProducto.SelectedIndexChanged += cmbProducto_SelectedIndexChanged;
             // 
             // lblPrecioUnitario
             // 
@@ -158,6 +159,7 @@
             btnEliminar.TabIndex = 1;
             btnEliminar.Text = "Eliminar";
             btnEliminar.UseVisualStyleBackColor = true;
+            btnEliminar.Click += btnEliminar_Click;
             // 
             // btnVaciar
             // 
@@ -167,6 +169,7 @@
             btnVaciar.TabIndex = 2;
             btnVaciar.Text = "Vaciar";
             btnVaciar.UseVisualStyleBackColor = true;
+            btnVaciar.Click += btnVaciar_Click;
             // 
             // chkLlevar
             // 

@@ -13,7 +13,12 @@ namespace Cafeteria
             listaProductos.Add(new Producto { Nombre = "Galletas", Precio = 20.00m });
             cmbProducto.DataSource = listaProductos;
             dgvPedidos.DataSource = listaPedidos;
-            
+
+            if (cmbProducto.SelectedItem is Producto inicial)
+            {
+                txtPrecio.Text = inicial.Precio.ToString("C2");
+            }
+
         }
 
         BindingList<Producto> listaProductos = new BindingList<Producto>();
@@ -33,7 +38,7 @@ namespace Cafeteria
 
         private void dataGridView1_CellContentClick(object sender, DataGridViewCellEventArgs e)
         {
-           
+
         }
 
         private void cmbProducto_SelectedIndexChanged(object sender, EventArgs e)
@@ -47,7 +52,7 @@ namespace Cafeteria
 
         private void lblTotal_Click(object sender, EventArgs e)
         {
-            lblTotal.Text = $"TOTAL: {lblTotal:C2}";
+            
         }
 
         private void btnAgregar_Click(object sender, EventArgs e)
@@ -81,6 +86,30 @@ namespace Cafeteria
         private void txtPrecio_TextChanged(object sender, EventArgs e)
         {
 
+        }
+
+
+        private void btnEliminar_Click(object sender, EventArgs e)
+        {
+            if (dgvPedidos.CurrentRow != null && dgvPedidos.CurrentRow.DataBoundItem is Pedido pedidoSeleccionado)
+            {
+                listaPedidos.Remove(pedidoSeleccionado);
+                ActualizarTotal();
+            }
+        }
+
+        private void btnVaciar_Click(object sender, EventArgs e)
+        {
+            DialogResult resultado = MessageBox.Show(
+            "¿Está seguro de que desea vaciar la lista de pedidos?",
+            "Confirmar",
+            MessageBoxButtons.YesNo, MessageBoxIcon.Question);
+           
+            if (resultado == DialogResult.Yes)
+            {
+                listaPedidos.Clear();
+                ActualizarTotal();
+            }
         }
     }
 }
