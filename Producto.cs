@@ -1,0 +1,15 @@
+﻿using System;
+using System.Collections.Generic;
+using System.Text;
+
+namespace Cafeteria
+{
+    internal class Producto
+    {
+        public string Nombre { get; set; }
+        public decimal Precio { get; set; }
+        public override string ToString() { 
+            return Nombre; 
+        }
+    }
+}
